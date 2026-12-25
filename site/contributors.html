@@ -1,39 +1,53 @@
 <!doctype html>
-<html lang="ja">
+<html lang="ja" data-page="contributors">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#04495c" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#031c25" media="(prefers-color-scheme: dark)">
 <title>寄稿者一覧</title>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/font.css">
 <link rel="stylesheet" href="assets/style.css">
+<script src="assets/flora.js" defer></script>
+<script src="assets/pond.js" defer></script>
+<script src="assets/app.js" defer></script>
+<script src="data/companies.js" defer></script>
+<script src="data/contributors.js" defer></script>
 </head>
-<body data-page="contributors">
-<header>
-  <div class="wrap">
+<body>
+<canvas id="pond" aria-hidden="true"></canvas>
+<header class="wrap" data-open>
+  <div class="bar">
     <nav aria-label="ページ">
       <a href="index.html">企業一覧</a>
       <a href="contributors.html" aria-current="page">寄稿者一覧</a>
     </nav>
-    <div class="top">
-      <h1>寄稿者一覧 <span id="total"></span></h1>
-      <input id="search" type="search" placeholder="名前、ID、プロフィール、企業名で検索" aria-label="寄稿者を検索" autocomplete="off">
-    </div>
+    <button id="motion" type="button" hidden></button>
+  </div>
+  <div class="title" data-calm>
+    <h1>寄稿者一覧 <span id="total">&nbsp;</span></h1>
   </div>
 </header>
+<div class="tools wrap">
+  <div>
+    <input id="search" type="search" placeholder="名前、ID、企業名などで検索" aria-label="寄稿者を検索" autocomplete="off">
+    <p id="status" role="status">読み込み中…</p>
+  </div>
+</div>
 <main class="wrap">
-  <p id="status" role="status">読み込み中…</p>
   <ul id="list" role="list"></ul>
+</main>
+<footer class="wrap" data-open>
   <nav id="pager" aria-label="ページ送り" hidden>
     <a id="prev">前へ</a>
-    <label><input id="page" type="number" min="1" inputmode="numeric" aria-label="ページ番号"> / <span id="pages"></span></label>
+    <label><input id="page" type="number" min="1" inputmode="numeric" aria-label="ページ番号"><span>/ <span id="pages"></span></span></label>
     <a id="next">次へ</a>
   </nav>
-</main>
-<footer class="wrap">Qiitaの公開ページをもとに作成(2026年12月25日時点)</footer>
+  <p data-calm>Qiitaの公開ページをもとに作成(2026年12月25日時点)</p>
+</footer>
 <dialog id="modal" aria-labelledby="modal-title"></dialog>
-<script src="data/companies.js"></script>
-<script src="data/contributors.js"></script>
-<script src="assets/app.js"></script>
 </body>
 </html>
